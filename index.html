@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Login Page
+</title>
+<link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<div class="app">
+    <div class="glass-box" id="box">
+        <h2>Welcome Back</h2>
+
+        <div class="input-box">
+            <input type="email" id="email" required>
+            <label>Email</label>
+        </div>
+
+        <div class="input-box password-box">
+            <input type="password" id="password" required>
+            <label>Password</label>
+            <span class="toggle" onclick="togglePassword()">👁️</span>
+        </div>
+
+        <button onclick="login()">Login</button>
+
+        <p class="error" id="error"></p>
+        <p class="forgot" onclick="forgot()">Forgot Password?</p>
+    </div>
+</div>
+
+<div class="success-screen" id="success">
+    <div class="tick">✔</div>
+    <p>Login Successful</p>
+</div>
+
+<script>
+function togglePassword() {
+    const pass = document.getElementById("password");
+    pass.type = pass.type === "password" ? "text" : "password";
+}
+
+function login() {
+    const email = document.getElementById("email").value;
+    const pass = document.getElementById("password").value;
+
+    const success = document.getElementById("success");
+    const error = document.getElementById("error");
+    const box = document.getElementById("box");
+
+    const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+    if (!emailPattern.test(email)) {
+        showError("Enter valid email format");
+        return;
+    }
+
+    if (pass.length < 8) {
+        showError("Password must be at least 8 characters");
+        return;
+    }
+
+    error.style.display = "none";
+
+    success.style.display = "flex";
+    setTimeout(() => success.classList.add("show"), 50);
+
+    setTimeout(() => {
+        success.classList.remove("show");
+        success.style.display = "none";
+    }, 2000);
+}
+
+function showError(msg) {
+    const error = document.getElementById("error");
+    const box = document.getElementById("box");
+
+    error.innerText = msg;
+    error.style.display = "block";
+
+    box.classList.remove("shake");
+    void box.offsetWidth;
+    box.classList.add("shake");
+
+    box.classList.add("error-border");
+
+    setTimeout(() => {
+        box.classList.remove("error-border");
+    }, 1500);
+}
+
+function forgot() {
+    alert("Password reset link sent (demo)");
+}
+</script>
+
+</body>
+</html> 
